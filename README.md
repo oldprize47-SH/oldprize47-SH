@@ -11,7 +11,7 @@
 
 <a id="attitude"></a>
 
-<a href="https://github.com/oldprize47-SH/Capstone"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/attitude-mobile.png"><img src="assets/portfolio/attitude.png" width="100%" alt="01. 저가형 무인기의 입사각 제어와 하드웨어 구현. 자세제어 시험 프레임 개략도와 두 차례의 지상 시험 장면. C++, PX4, MATLAB."></picture></a>
+<a href="https://github.com/oldprize47-SH/Capstone#%EC%9E%90%EC%84%B8-%EB%B3%B5%EC%9B%90-%EC%8B%9C%EC%97%B0"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/attitude-mobile.webp"><source media="(min-width: 701px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/attitude.webp"><source media="(max-width: 700px)" srcset="assets/portfolio/attitude-mobile.png"><img src="assets/portfolio/attitude.png" width="100%" alt="01. 저가형 무인기의 입사각 제어와 하드웨어 구현. 자세제어 시험 프레임 개략도와 양쪽으로 기울인 기체의 자세 복원 시연. 영상 열기. C++, PX4, MATLAB."></picture></a>
 
 **졸업논문 공동저자(제1저자)**  
 피동 영상센서만으로는 목표점까지의 거리를 직접 측정할 수 없어 잔여 비행시간을 정확히 추정하기 어렵습니다. 팀원과 함께 관측각 기반 선회유도와 비례항법유도(PNG)를 결합해 잔여 비행시간 추정값에 의존하지 않고 입사각을 제어하는 복합 유도기법을 설계했습니다.
@@ -21,7 +21,7 @@
 **기체 모델링과 자세제어**  
 이 기법을 적용할 무인기의 6자유도 비선형 동역학 모델을 만들고, 팀원과 함께 피치축과 요축의 PD 자세제어기를 설계했습니다. 저는 이 제어기를 PX4에서 동작하는 모듈로 구현하고, 직접 제작한 시험 프레임에서 기체가 기준 자세로 돌아오는 것을 확인했습니다.
 
-[졸업연구](https://github.com/oldprize47-SH/Capstone) &nbsp; / &nbsp; [프레임 설계](https://github.com/oldprize47-SH/Capstone#%EC%8B%9C%ED%97%98-%ED%94%84%EB%A0%88%EC%9E%84-%EC%84%A4%EA%B3%84) &nbsp; / &nbsp; [모의실험과 지상 시험](https://github.com/oldprize47-SH/Capstone#%EA%B2%B0%EA%B3%BC%EC%99%80-%ED%99%95%EC%9D%B8-%EB%B2%94%EC%9C%84)
+[졸업연구](https://github.com/oldprize47-SH/Capstone) &nbsp; / &nbsp; [▶ 자세 복원 시연](https://github.com/oldprize47-SH/Capstone#%EC%9E%90%EC%84%B8-%EB%B3%B5%EC%9B%90-%EC%8B%9C%EC%97%B0) &nbsp; / &nbsp; [프레임 설계](https://github.com/oldprize47-SH/Capstone#%EC%8B%9C%ED%97%98-%ED%94%84%EB%A0%88%EC%9E%84-%EC%84%A4%EA%B3%84) &nbsp; / &nbsp; [모의실험과 지상 시험](https://github.com/oldprize47-SH/Capstone#%EA%B2%B0%EA%B3%BC%EC%99%80-%ED%99%95%EC%9D%B8-%EB%B2%94%EC%9C%84)
 
 <details>
 <summary>시험 프레임의 회전축과 보강 구조</summary>
@@ -108,7 +108,7 @@ I studied electronic control engineering and computer science at Handong Global 
 **01　[UAV impact-angle guidance and hardware implementation](https://github.com/oldprize47-SH/Capstone)**  
 I was first author of our undergraduate thesis. My teammate and I combined bearing-based turn guidance with proportional navigation to control the approach angle without estimating time to go. We evaluated the effect of sensor bias in 2D simulations.
 
-I built a nonlinear six-degree-of-freedom model and worked with my teammate to design PD controllers for pitch and yaw. I implemented the controllers in a PX4 module and built a [rotating test rig](https://github.com/oldprize47-SH/Capstone#test-rig). We demonstrated attitude recovery on the ground rig.
+I built a nonlinear six-degree-of-freedom model and worked with my teammate to design PD controllers for pitch and yaw. I implemented the controllers in a PX4 module and built a [rotating test rig](https://github.com/oldprize47-SH/Capstone#test-rig). We demonstrated [attitude recovery on the ground rig](https://github.com/oldprize47-SH/Capstone#%EC%9E%90%EC%84%B8-%EB%B3%B5%EC%9B%90-%EC%8B%9C%EC%97%B0).
 
 **02　[Quadrotor landing marker tracking](https://github.com/oldprize47-SH/AutonomousDrone)**  
 I developed the vision subsystem on an eight-person team. I trained a detector on indoor and outdoor footage and [tracked features between detections](https://github.com/oldprize47-SH/AutonomousDrone/blob/bb8200138bb962874f00cfe7ec7642893de8add5/vision-system/vision/track_helipad.py#L81-L118) to estimate the marker's position relative to the aircraft. [Flight video](https://www.youtube.com/watch?v=GLonDTGTSmQ)
