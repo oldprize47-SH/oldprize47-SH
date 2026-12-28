@@ -11,7 +11,7 @@
 
 <a id="attitude"></a>
 
-<a href="https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/attitude-mobile.webp"><source media="(min-width: 701px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/attitude.webp"><source media="(max-width: 700px)" srcset="assets/portfolio/attitude-mobile.png"><img src="assets/portfolio/attitude.png" width="100%" alt="01. 저가형 무인기의 입사각 제어와 하드웨어 구현. 자세제어 시험 프레임 개략도와 기체에서 손을 뗀 뒤에도 처음 기울기를 유지하는 두 차례의 지상 시험. 영상 열기. C++, PX4, MATLAB."></picture></a>
+<a href="https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/attitude-mobile.webp"><source media="(min-width: 701px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/attitude.webp"><source media="(max-width: 700px)" srcset="assets/portfolio/attitude-mobile.png"><img src="assets/portfolio/attitude.png" width="100%" alt="01. 저가형 무인기의 입사각 제어와 하드웨어 구현. 자세제어 시험 프레임 개략도와 기체가 왼쪽 기울기, 수직에 가까운 자세, 오른쪽 기울기를 각각 유지하는 세 차례의 지상 시험. 영상 열기. C++, PX4, MATLAB."></picture></a>
 
 **졸업논문 공동저자(제1저자)**  
 피동 영상센서만으로는 목표점까지의 거리를 직접 측정할 수 없어 잔여 비행시간을 정확히 추정하기 어렵습니다. 팀원과 함께 관측각 기반 선회유도와 비례항법유도(PNG)를 결합해 잔여 비행시간 추정값에 의존하지 않고 입사각을 제어하는 복합 유도기법을 설계했습니다.
@@ -19,7 +19,7 @@
 센서 편향을 고려해 선회반경과 비례항법유도로 전환할 거리를 정한 뒤, 2차원 모의실험으로 목표점에서의 헤딩각 오차를 평가했습니다.
 
 **기체 모델링과 자세제어**  
-이 기법을 적용할 무인기의 6자유도 비선형 동역학 모델을 만들고, 팀원과 함께 피치축과 요축의 PD 자세제어기를 설계했습니다. 저는 이 제어기를 PX4 모듈로 구현하고 자세제어 시험 프레임을 제작했습니다. 기체를 약간 기울인 채 제어를 시작하자 손을 뗀 뒤에도 기체가 처음의 기울기를 유지했습니다.
+이 기법을 적용할 무인기의 6자유도 비선형 동역학 모델을 만들고, 팀원과 함께 피치축과 요축의 PD 자세제어기를 설계했습니다. 저는 이 제어기를 PX4 모듈로 구현하고 자세제어 시험 프레임을 제작했습니다. 기체를 수직에 가깝게 세우거나 좌우로 기울여 제어를 시작한 뒤, 각각의 초기 자세를 유지하는지 확인했습니다.
 
 [졸업연구](https://github.com/oldprize47-SH/Capstone) &nbsp; / &nbsp; [▶ 초기 자세 유지 시연](https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0) &nbsp; / &nbsp; [프레임 설계](https://github.com/oldprize47-SH/Capstone#%EC%8B%9C%ED%97%98-%ED%94%84%EB%A0%88%EC%9E%84-%EC%84%A4%EA%B3%84) &nbsp; / &nbsp; [모의실험과 지상 시험](https://github.com/oldprize47-SH/Capstone#%EA%B2%B0%EA%B3%BC%EC%99%80-%ED%99%95%EC%9D%B8-%EB%B2%94%EC%9C%84)
 
@@ -108,7 +108,7 @@ I studied electronic control engineering and computer science at Handong Global 
 **01　[UAV impact-angle guidance and hardware implementation](https://github.com/oldprize47-SH/Capstone)**  
 I was first author of our undergraduate thesis. My teammate and I combined bearing-based turn guidance with proportional navigation to control the approach angle without estimating time to go. We evaluated the effect of sensor bias in 2D simulations.
 
-I built a nonlinear six-degree-of-freedom model and worked with my teammate to design PD controllers for pitch and yaw. I implemented the controllers in a PX4 module and built a [rotating test rig](https://github.com/oldprize47-SH/Capstone#test-rig). In [two ground tests](https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0), the aircraft held its initial tilt after we let go.
+I built a nonlinear six-degree-of-freedom model and worked with my teammate to design PD controllers for pitch and yaw. I implemented the controllers in a PX4 module and built a [rotating test rig](https://github.com/oldprize47-SH/Capstone#test-rig). In [three ground tests](https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0), the aircraft held its starting attitude, whether nearly upright or tilted to the left or right.
 
 **02　[Quadrotor landing marker tracking](https://github.com/oldprize47-SH/AutonomousDrone)**  
 I developed the vision subsystem on an eight-person team. I trained a detector on indoor and outdoor footage and [tracked features between detections](https://github.com/oldprize47-SH/AutonomousDrone/blob/bb8200138bb962874f00cfe7ec7642893de8add5/vision-system/vision/track_helipad.py#L81-L118) to estimate the marker's position relative to the aircraft. [Flight video](https://www.youtube.com/watch?v=GLonDTGTSmQ)
