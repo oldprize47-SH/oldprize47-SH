@@ -57,13 +57,13 @@
 
 <a id="drive"></a>
 
-<a href="https://github.com/oldprize47-SH/EmbeddedControl"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/drive-mobile.webp"><source media="(min-width: 701px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/drive.webp"><source media="(max-width: 700px)" srcset="assets/portfolio/drive-mobile.png"><img src="assets/portfolio/drive.png" width="100%" alt="04. 선 추적 RC카와 자동 분리수거함. 커브 주행 시험과 조향 단계별 안쪽 모터 제어값. 직진 명령 대비 60%, 40%, 30%. C, STM32."></picture></a>
+<a href="https://github.com/oldprize47-SH/EmbeddedControl#%EC%BB%A4%EB%B8%8C-%EC%A3%BC%ED%96%89-%EC%98%81%EC%83%81"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/drive-mobile.webp"><source media="(min-width: 701px) and (prefers-reduced-motion: no-preference)" srcset="assets/portfolio/drive.webp"><source media="(max-width: 700px)" srcset="assets/portfolio/drive-mobile.png"><img src="assets/portfolio/drive.png" width="100%" alt="04. 선 추적 RC카와 자동 분리수거함. 커브 주행 시험과 조향 단계별 안쪽 모터 제어값. 직진 명령 대비 60%, 40%, 30%. C, STM32."></picture></a>
 
 커브에서 안쪽 바퀴를 조금만 늦추면 차가 선을 벗어났고, 너무 늦추면 좌우로 흔들렸습니다. 두 적외선 센서의 값 차이에 따라 안쪽 모터의 출력을 세 단계로 조절하도록 C 코드를 작성했습니다. 팀원과 함께 트랙에서 단계별 출력을 조정해 수업 주행 대회에서 2위를 했습니다.
 
 이듬해에는 **수업 조교**로 참여해 동료 조교와 함께 새 주행 과제를 설계했습니다. 실습 중 장치가 작동하지 않으면 학생들과 배선부터 점검하고 코드를 한 줄씩 실행해 보며 원인을 찾는 법을 지도했습니다.
 
-[RC카 저장소](https://github.com/oldprize47-SH/EmbeddedControl) &nbsp; / &nbsp; [조향 코드](https://github.com/oldprize47-SH/EmbeddedControl/blob/1fd194dc777eaf3526f685d54efeee88fada0314/LAB/LAB_RC_Final.c#L310-L335) &nbsp; / &nbsp; [새 주행 과제](https://ykkim.gitbook.io/ec/ec-course/projects/project-line-tracing-car)
+[RC카 저장소](https://github.com/oldprize47-SH/EmbeddedControl) &nbsp; / &nbsp; [▶ 주행 영상](https://github.com/oldprize47-SH/EmbeddedControl#%EC%BB%A4%EB%B8%8C-%EC%A3%BC%ED%96%89-%EC%98%81%EC%83%81) &nbsp; / &nbsp; [조향 코드](https://github.com/oldprize47-SH/EmbeddedControl/blob/1fd194dc777eaf3526f685d54efeee88fada0314/LAB/LAB_RC_Final.c#L310-L335) &nbsp; / &nbsp; [새 주행 과제](https://ykkim.gitbook.io/ec/ec-course/projects/project-line-tracing-car)
 
 <a href="https://www.youtube.com/watch?v=dkphMHEKzxE"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/sorting-mobile.png"><img src="assets/portfolio/sorting.png" width="100%" alt="자동 분리수거함 시연 영상 열기. 페트병의 바코드를 인식한 뒤 분류문을 돌리고 페트병을 투입하는 과정."></picture></a>
 
