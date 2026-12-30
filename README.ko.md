@@ -10,7 +10,7 @@
 
 ### [01　저가형 무인기의 입사각 제어와 하드웨어 구현](https://github.com/oldprize47-SH/Capstone)
 
-졸업연구에서 팀원과 함께 잔여 비행시간 추정값 없이 입사각을 제어하는 복합 유도기법을 설계했습니다. 저는 기체의 6자유도 동역학 모델을 구현하고, 함께 설계한 자세제어기를 PX4에서 동작하도록 만들었습니다. 직접 제작한 시험 프레임에서 자세 복원 동작을 확인했습니다.
+졸업연구에서 팀원과 함께 잔여 비행시간 추정값 없이 입사각을 제어하는 복합 유도기법을 설계했습니다. 제가 기체의 6자유도 운동방정식을 정리하고 팀원이 MATLAB과 Simulink로 모델을 구현했습니다. 함께 설계한 자세제어기는 제가 PX4 모듈로 구현했습니다. 직접 제작한 시험 프레임에서 기체가 처음 설정한 자세를 유지하는지 확인했습니다.
 
 ### [02　쿼드로터 착륙 표식 추적](https://github.com/oldprize47-SH/AutonomousDrone)
 
@@ -18,7 +18,7 @@
 
 ### [03　짐벌 위치제어기 설계와 실물 시험](https://github.com/oldprize47-SH/MotorControl)
 
-팀원과 모터의 응답을 측정하고 두 후보 모델 중 실측에 더 가까운 모델을 골라 제어기를 설계했습니다. 실제 짐벌로 시험한 여덟 조건 모두 목표 각도의 90%에 도달하는 데 0.3초가 채 걸리지 않았습니다.
+짐벌 헤드를 원하는 방향으로 빠르게 돌리면서 목표 각도를 지나치는 폭을 줄이고자 했습니다. 팀원과 모터의 응답을 측정해 1차 각속도 모델을 선택했습니다. 저는 [MATLAB으로 제어 이득을 구하고](https://github.com/oldprize47-SH/MotorControl/blob/main/Gimbal_board/design.m#L78-L105) 각도와 각속도를 함께 피드백하는 [C++ 제어 코드](https://github.com/oldprize47-SH/MotorControl/blob/main/Gimbal_board/Motor_Implement/motor_Implement.cpp#L135-L149)를 작성했습니다. 실물 시험 여덟 조건에서 90% 상승시간은 0.225~0.260초, 최대 오버슈트는 1.96%였습니다.
 
 ### [04　RC카와 자동 분리수거함](https://github.com/oldprize47-SH/EmbeddedControl)
 

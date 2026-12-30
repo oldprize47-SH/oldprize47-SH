@@ -19,7 +19,7 @@
 센서 편향을 고려해 선회반경과 비례항법유도로 전환할 거리를 정한 뒤, 2차원 모의실험으로 목표점에서의 헤딩각 오차를 평가했습니다.
 
 **기체 모델링과 자세제어**  
-이 기법을 적용할 무인기의 6자유도 비선형 동역학 모델을 만들고, 팀원과 함께 피치축과 요축의 PD 자세제어기를 설계했습니다. 저는 이 제어기를 PX4 모듈로 구현하고 자세제어 시험 프레임을 제작했습니다. 기체를 수직에 가깝게 세우거나 좌우로 기울여 제어를 시작한 뒤, 각각의 초기 자세를 유지하는지 확인했습니다.
+제가 기체의 6자유도 운동방정식을 정리하고 팀원이 이를 MATLAB과 Simulink로 구현했습니다. 피치축과 요축의 PD 자세제어기는 함께 설계했습니다. 저는 이 제어기를 PX4 모듈로 구현하고 자세제어 시험 프레임을 제작했습니다. 기체를 수직에 가깝게 세우거나 좌우로 기울여 제어를 시작한 뒤, 각각의 초기 자세를 유지하는지 확인했습니다.
 
 [졸업연구](https://github.com/oldprize47-SH/Capstone) &nbsp; / &nbsp; [▶ 초기 자세 유지 시연](https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0) &nbsp; / &nbsp; [프레임 설계](https://github.com/oldprize47-SH/Capstone#%EC%8B%9C%ED%97%98-%ED%94%84%EB%A0%88%EC%9E%84-%EC%84%A4%EA%B3%84) &nbsp; / &nbsp; [모의실험과 지상 시험](https://github.com/oldprize47-SH/Capstone#%EA%B2%B0%EA%B3%BC%EC%99%80-%ED%99%95%EC%9D%B8-%EB%B2%94%EC%9C%84)
 
@@ -38,7 +38,7 @@
 
 검출기가 다음 영상을 처리하는 동안에는 LK Optical Flow로 표식 안의 특징점을 추적했습니다. 영상 좌표와 깊이 카메라의 거리 정보로 표식의 상대 위치를 계산했습니다. 표식이 보이는 구간에서 화면 출력을 끄고 측정한 영상 처리 속도는 평균 29.2 FPS였습니다.
 
-[저장소](https://github.com/oldprize47-SH/AutonomousDrone) &nbsp; / &nbsp; [추적 코드](https://github.com/oldprize47-SH/AutonomousDrone/blob/bb8200138bb962874f00cfe7ec7642893de8add5/vision-system/vision/track_helipad.py#L81-L118) &nbsp; / &nbsp; [▶ 비행 영상](https://www.youtube.com/watch?v=GLonDTGTSmQ) &nbsp; / &nbsp; [시험 결과](https://github.com/oldprize47-SH/AutonomousDrone#%EA%B8%B0%EB%A1%9D%EB%90%9C-%EA%B2%B0%EA%B3%BC%EC%99%80-%ED%95%9C%EA%B3%84)
+[저장소](https://github.com/oldprize47-SH/AutonomousDrone) &nbsp; / &nbsp; [추적 코드](https://github.com/oldprize47-SH/AutonomousDrone/blob/bb8200138bb962874f00cfe7ec7642893de8add5/vision-system/vision/track_helipad.py#L81-L118) &nbsp; / &nbsp; [거리 계산](https://github.com/oldprize47-SH/AutonomousDrone/blob/d6cc9df8a38228afc4a77efbdd4458c49a5a90ad/vision-system/vision/track_helipad.py#L294-L400) &nbsp; / &nbsp; [▶ 비행 영상](https://www.youtube.com/watch?v=GLonDTGTSmQ) &nbsp; / &nbsp; [시험 결과](https://github.com/oldprize47-SH/AutonomousDrone#%EA%B8%B0%EB%A1%9D%EB%90%9C-%EA%B2%B0%EA%B3%BC%EC%99%80-%ED%95%9C%EA%B3%84)
 
 <details>
 <summary>검출 모델과 처리 속도 측정 조건</summary>
@@ -49,11 +49,13 @@
 
 <a id="position"></a>
 
-<a href="https://github.com/oldprize47-SH/MotorControl"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/position-mobile.png"><img src="assets/portfolio/position.png" width="100%" alt="03. 모터 모델링과 짐벌 위치제어. 여덟 가지 목표 각도에서 90% 상승시간은 225~260 ms로 목표인 300 ms 미만을 충족. MATLAB, Simulink."></picture></a>
+<a href="https://github.com/oldprize47-SH/MotorControl"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/position-mobile.png"><img src="assets/portfolio/position.png" width="100%" alt="03. 짐벌 위치제어기 설계와 실물 시험. 각도와 각속도를 피드백하는 Simulink 모델"></picture></a>
 
-팀원과 함께 모터의 계단 응답을 측정해 1차와 2차 각속도 모델의 예측값과 비교했습니다. 실측값에 더 가까운 1차 모델에 적분기를 연결해 2차 위치 모델을 구성하고 극배치법으로 제어기를 설계했습니다. **여덟 조건 모두 짐벌이 0.3초 안에 목표 각도의 90%에 도달했습니다.**
+**짐벌 헤드가 지정한 방향으로 빠르게 돌아가 목표 각도에서 멈추도록** 팀원과 위치제어기를 설계했습니다. 모터의 회전 방향에 따라 구동 전압을 보정하고, 두 가지 각속도 모델의 계단 응답을 실측값과 비교해 1차 모델을 선택했습니다.
 
-[저장소](https://github.com/oldprize47-SH/MotorControl) &nbsp; / &nbsp; [모델 식별 코드](https://github.com/oldprize47-SH/MotorControl/blob/7cd08d1747c885a2809197501a29988b6b77a636/Gimbal_board/chan.m#L27-L103) &nbsp; / &nbsp; [실측 그래프](https://github.com/oldprize47-SH/MotorControl#%EC%A7%90%EB%B2%8C-%EC%9C%84%EC%B9%98%EC%A0%9C%EC%96%B4-%EC%8B%9C%ED%97%98)
+저는 MATLAB으로 제어 이득을 구하고 Simulink로 응답을 예측했습니다. 실제 장치에서는 각도 오차가 클수록 모터를 빠르게 돌리고, 목표에 접근할 때는 자이로로 측정한 각속도를 반영해 감속하도록 C++로 구현했습니다. 양방향으로 15°, 30°, 45°, 60°씩 회전시켰을 때 **목표 각도의 90%에 도달하는 데 0.225~0.260초**가 걸렸습니다.
+
+[설계와 시험 결과](https://github.com/oldprize47-SH/MotorControl) &nbsp; / &nbsp; [MATLAB 설계 코드](https://github.com/oldprize47-SH/MotorControl/blob/main/Gimbal_board/design.m#L78-L105) &nbsp; / &nbsp; [C++ 제어 코드](https://github.com/oldprize47-SH/MotorControl/blob/main/Gimbal_board/Motor_Implement/motor_Implement.cpp#L135-L149) &nbsp; / &nbsp; [실측 데이터](https://github.com/oldprize47-SH/MotorControl/tree/main/Gimbal_board/Degree_Control_Final)
 
 <a id="drive"></a>
 
@@ -69,7 +71,7 @@
 
 같은 수업에서 캔, 페트, 비닐을 한 투입구로 받아 분류하는 시제품도 만들었습니다. 팀원이 바코드 인식을 맡았고, 저는 분류문과 투입구의 동작을 제어했습니다. 재활용품의 종류에 맞춰 스테퍼 모터로 분류문을 돌리고, 적외선 센서가 투입을 감지하면 서보 모터로 투입구를 닫았습니다.
 
-[분리수거함 코드](https://github.com/oldprize47-SH/EmbeddedControl/tree/main/projects/recycling) &nbsp; / &nbsp; [▶ 시연 영상](https://www.youtube.com/watch?v=dkphMHEKzxE)
+[분류문 제어](https://github.com/oldprize47-SH/EmbeddedControl/blob/f68458d4d565b89ce0ea6caaeb6ee19a0b597feb/projects/recycling/firmware/board-1/app/main.c#L221-L245) &nbsp; / &nbsp; [투입구 제어](https://github.com/oldprize47-SH/EmbeddedControl/blob/f68458d4d565b89ce0ea6caaeb6ee19a0b597feb/projects/recycling/firmware/board-1/app/main.c#L270-L305) &nbsp; / &nbsp; [두 보드의 연동](https://github.com/oldprize47-SH/EmbeddedControl/tree/main/projects/recycling) &nbsp; / &nbsp; [▶ 시연 영상](https://www.youtube.com/watch?v=dkphMHEKzxE)
 
 <a id="mouse"></a>
 
@@ -103,12 +105,10 @@
 
 I studied electronic control engineering and computer science at Handong Global University. I design control systems and implement them on real hardware. I enjoy wiring up sensors and motors, testing how the system responds and refining the design. I'm interested in robotics, control engineering and embedded systems.
 
-<p align="center"><a href="#attitude"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/en-attitude-mobile.png"><img src="assets/portfolio/en-attitude.png" width="19%" alt="01 UAV ground test and fixture"></picture></a>&thinsp;<a href="#vision"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/en-vision-mobile.png"><img src="assets/portfolio/en-vision.png" width="19%" alt="02 Quadrotor and marker detection"></picture></a>&thinsp;<a href="#position"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/en-position-mobile.png"><img src="assets/portfolio/en-position.png" width="19%" alt="03 Measured gimbal step responses"></picture></a>&thinsp;<a href="#drive"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/en-drive-mobile.png"><img src="assets/portfolio/en-drive.png" width="19%" alt="04 RC car test run and recycling bin demonstration"></picture></a>&thinsp;<a href="#mouse"><picture><source media="(max-width: 700px)" srcset="assets/portfolio/en-mouse-mobile.png"><img src="assets/portfolio/en-mouse.png" width="19%" alt="05 Eye movement and recorded pointer path"></picture></a></p>
-
 **01　[UAV impact-angle guidance and hardware implementation](https://github.com/oldprize47-SH/Capstone)**  
 I was first author of our undergraduate thesis. My teammate and I combined bearing-based turn guidance with proportional navigation to control the approach angle without estimating time to go. We evaluated the effect of sensor bias in 2D simulations.
 
-I built a nonlinear six-degree-of-freedom model and worked with my teammate to design PD controllers for pitch and yaw. I implemented the controllers in a PX4 module and built a [rotating test rig](https://github.com/oldprize47-SH/Capstone#test-rig). In [three ground tests](https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0), the aircraft held its starting attitude, whether nearly upright or tilted to the left or right.
+I worked out the equations of motion for the six-degree-of-freedom model. My teammate implemented the model in MATLAB and Simulink. We designed the pitch and yaw PD controllers together. I implemented the controllers in a PX4 module and built a [rotating test rig](https://github.com/oldprize47-SH/Capstone#test-rig). In [three ground tests](https://github.com/oldprize47-SH/Capstone#%EC%B4%88%EA%B8%B0-%EC%9E%90%EC%84%B8-%EC%9C%A0%EC%A7%80-%EC%8B%9C%EC%97%B0), the aircraft held its starting attitude, whether nearly upright or tilted to the left or right.
 
 **02　[Quadrotor landing marker tracking](https://github.com/oldprize47-SH/AutonomousDrone)**  
 I developed the vision subsystem on an eight-person team. I trained a detector on indoor and outdoor footage and [tracked features between detections](https://github.com/oldprize47-SH/AutonomousDrone/blob/bb8200138bb962874f00cfe7ec7642893de8add5/vision-system/vision/track_helipad.py#L81-L118) to estimate the marker's position relative to the aircraft. [Flight video](https://www.youtube.com/watch?v=GLonDTGTSmQ)
@@ -121,10 +121,10 @@ With the marker visible and the display disabled, the pipeline averaged 29.2 FPS
 </details>
 
 **03　[Gimbal position control](https://github.com/oldprize47-SH/MotorControl)**  
-My teammate and I measured motor responses, [compared models](https://github.com/oldprize47-SH/MotorControl/blob/7cd08d1747c885a2809197501a29988b6b77a636/Gimbal_board/chan.m#L27-L103) and designed a position controller. In all eight hardware tests, the gimbal reached 90% of the target angle in under 0.3 seconds.
+My teammate and I designed a controller to turn a gimbal head quickly while limiting overshoot. We compared two motor models with measured step responses. I [calculated the gains in MATLAB](https://github.com/oldprize47-SH/MotorControl/blob/main/Gimbal_board/design.m#L78-L105), checked the response in Simulink and implemented [position and rate feedback in C++](https://github.com/oldprize47-SH/MotorControl/blob/main/Gimbal_board/Motor_Implement/motor_Implement.cpp#L135-L149). Across eight tests, the gimbal reached 90% of its target angle in 225–260 ms. The largest overshoot was 1.96%.
 
 **04　[Line-following RC car and automatic recycling bin](https://github.com/oldprize47-SH/EmbeddedControl)**  
-I implemented manual driving and [line following](https://github.com/oldprize47-SH/EmbeddedControl/blob/1fd194dc777eaf3526f685d54efeee88fada0314/LAB/LAB_RC_Final.c#L310-L335) for an RC car. My teammate and I tuned the motor outputs in turns and placed second in our class race. A year later, I returned as a teaching assistant and co-designed a [new driving challenge](https://ykkim.gitbook.io/ec/ec-course/projects/project-line-tracing-car). In the original course I also controlled the sorting gate and inlet on an [automatic recycling bin](https://www.youtube.com/watch?v=dkphMHEKzxE).
+I implemented manual driving and [line following](https://github.com/oldprize47-SH/EmbeddedControl/blob/1fd194dc777eaf3526f685d54efeee88fada0314/LAB/LAB_RC_Final.c#L310-L335) for an RC car. My teammate and I tuned the motor outputs in turns and placed second in our class race. A year later, I returned as a teaching assistant and co-designed a [new driving challenge](https://ykkim.gitbook.io/ec/ec-course/projects/project-line-tracing-car). In the original course I also controlled the [sorting gates](https://github.com/oldprize47-SH/EmbeddedControl/blob/f68458d4d565b89ce0ea6caaeb6ee19a0b597feb/projects/recycling/firmware/board-1/app/main.c#L221-L245) and [inlet](https://github.com/oldprize47-SH/EmbeddedControl/blob/f68458d4d565b89ce0ea6caaeb6ee19a0b597feb/projects/recycling/firmware/board-1/app/main.c#L270-L305) on an [automatic recycling bin](https://www.youtube.com/watch?v=dkphMHEKzxE).
 
 **05　[Gaze Mouse](https://github.com/oldprize47-SH/GazeMouse)**  
 I collected and preprocessed eye images, then implemented, trained and evaluated the [gaze estimation model](https://github.com/oldprize47-SH/GazeMouse/blob/5f013a5df6bf61a6809cc4979f71086522dc8abe/fginet.py#L202-L234). Sunwoo Kim implemented clicking and the on-screen keyboard. [Demo](https://www.youtube.com/watch?v=VR9T6X-zanU)
